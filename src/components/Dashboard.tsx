@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { PowerOff, Radio } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { signOut } from "../lib/auth";
 import type { CenterInfo } from "../types";
 import { NavBar } from "./NavBar";
 import { TicketRedeemPanel } from "./TicketRedeemPanel";
 import { RewardsScreen } from "./RewardsScreen";
+import "../css/Dashboard.css";
 
 type Tab = "redeem" | "rewards";
 
@@ -128,18 +130,30 @@ export function Dashboard() {
 
       <main className="main-content">
         <div className="status-banner">
-          <div>
-            <p className="status-banner-label">Center Status</p>
-            <p className="status-banner-description">
-              {isAvailable
-                ? "Your center is visible to members and accepting redemptions."
-                : "Your center is hidden and not accepting redemptions right now."}
-            </p>
+          <div className="status-banner-copy">
+            <div
+              className={`status-banner-icon ${isAvailable ? "status-banner-icon-on" : "status-banner-icon-off"}`}
+            >
+              {isAvailable ? (
+                <Radio size={20} strokeWidth={2} />
+              ) : (
+                <PowerOff size={20} strokeWidth={2} />
+              )}
+            </div>
+            <div>
+              <p className="status-banner-label">Center Status</p>
+              <p className="status-banner-description">
+                {isAvailable
+                  ? "Your center is visible to members and accepting redemptions."
+                  : "Your center is hidden and not accepting redemptions right now."}
+              </p>
+            </div>
           </div>
           <button
             className={`status-toggle ${isAvailable ? "status-toggle-on" : ""}`}
             onClick={handleToggleStatus}
             aria-pressed={isAvailable}
+            aria-label="Toggle center availability"
           >
             <span className="status-toggle-thumb" />
           </button>

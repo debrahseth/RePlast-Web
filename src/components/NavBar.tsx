@@ -1,4 +1,6 @@
+import { Recycle, Ticket, Gift, LogOut } from "lucide-react";
 import type { CenterInfo } from "../types";
+import "../css/NavBar.css";
 
 interface NavBarProps {
   center: CenterInfo;
@@ -19,7 +21,9 @@ export function NavBar({
     <header className="navbar">
       <div className="navbar-inner">
         <div className="navbar-brand">
-          <div className="navbar-logo">🌿</div>
+          <div className="navbar-logo">
+            <Recycle size={19} strokeWidth={2.25} />
+          </div>
           <div>
             <p className="navbar-center-name">{center.name}</p>
             <p className="navbar-center-meta">
@@ -33,12 +37,14 @@ export function NavBar({
             className={`navbar-tab ${activeTab === "redeem" ? "navbar-tab-active" : ""}`}
             onClick={() => onTabChange("redeem")}
           >
+            <Ticket size={16} strokeWidth={2.25} />
             Redeem Tickets
           </button>
           <button
             className={`navbar-tab ${activeTab === "rewards" ? "navbar-tab-active" : ""}`}
             onClick={() => onTabChange("rewards")}
           >
+            <Gift size={16} strokeWidth={2.25} />
             Rewards
           </button>
         </nav>
@@ -50,8 +56,13 @@ export function NavBar({
             <span className="status-dot" />
             {isAvailable ? "Available" : "Unavailable"}
           </span>
-          <button className="btn-ghost" onClick={onSignOut}>
-            Sign Out
+          <button
+            className="btn-ghost navbar-signout"
+            onClick={onSignOut}
+            aria-label="Sign out"
+          >
+            <LogOut size={15} strokeWidth={2.25} />
+            <span>Sign Out</span>
           </button>
         </div>
       </div>

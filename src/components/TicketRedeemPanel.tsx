@@ -1,6 +1,17 @@
 import { useState } from "react";
+import {
+  Search,
+  Ticket,
+  CheckCircle2,
+  XCircle,
+  User,
+  Hash,
+  Coins,
+  AlertCircle,
+} from "lucide-react";
 import { supabase } from "../lib/supabase";
 import type { TicketLookupResult } from "../types";
+import "../css/TicketRedeemPanel.css";
 
 type Stage = "idle" | "found" | "success";
 
@@ -87,10 +98,13 @@ export function TicketRedeemPanel() {
       <div className="redeem-panel">
         {stage === "idle" && (
           <form onSubmit={handleLookup} className="redeem-form">
-            <label className="field-label">Ticket Code</label>
+            <label className="field-label" htmlFor="ticket-code">
+              Ticket Code
+            </label>
             <div className="code-input-row">
               <span className="code-prefix">RP-</span>
               <input
+                id="ticket-code"
                 className="field-input code-input"
                 value={codeInput}
                 onChange={(e) =>
@@ -103,24 +117,41 @@ export function TicketRedeemPanel() {
                 autoFocus
               />
             </div>
-            {error && <p className="error-text">{error}</p>}
+            {error && (
+              <p className="error-text">
+                <AlertCircle size={14} strokeWidth={2.5} />
+                {error}
+              </p>
+            )}
             <button
               type="submit"
-              className="btn-primary"
+              className="btn-primary redeem-submit"
               disabled={isLookingUp || !codeInput}
             >
+              <Search size={16} strokeWidth={2.25} />
               {isLookingUp ? "Looking up…" : "Look Up Ticket"}
             </button>
           </form>
         )}
 
         {stage === "found" && result && (
-          <div className="ticket-card">
-            <div className="ticket-card-header">
-              <h3>{result.rewardName}</h3>
+          <div className="ticket-stub">
+            <div className="ticket-stub-header">
+              <div>
+                <p className="ticket-stub-eyebrow">
+                  <Ticket size={12} strokeWidth={2.5} />
+                  Reward Ticket
+                </p>
+                <h3>{result.rewardName}</h3>
+              </div>
               <span
                 className={`badge ${canRedeem ? "badge-success" : "badge-error"}`}
               >
+                {canRedeem ? (
+                  <CheckCircle2 size={12} strokeWidth={2.5} />
+                ) : (
+                  <XCircle size={12} strokeWidth={2.5} />
+                )}
                 {result.ticketStatus === "REDEEMED"
                   ? "Already Redeemed"
                   : isExpired
@@ -129,22 +160,33 @@ export function TicketRedeemPanel() {
               </span>
             </div>
             <p className="ticket-code-display">{result.ticketCode}</p>
+
+            <div className="ticket-perforation" />
+
             <div className="ticket-details">
               <div className="ticket-detail-row">
-                <span>Holder</span>
-                <span>{result.holderName}</span>
+                <User size={14} strokeWidth={2.25} />
+                <span className="detail-label">Holder</span>
+                <span className="detail-value">{result.holderName}</span>
               </div>
               <div className="ticket-detail-row">
-                <span>Member ID</span>
-                <span>{result.holderMemberId}</span>
+                <Hash size={14} strokeWidth={2.25} />
+                <span className="detail-label">Member ID</span>
+                <span className="detail-value">{result.holderMemberId}</span>
               </div>
               <div className="ticket-detail-row">
-                <span>Points Used</span>
-                <span>{result.pointsUsed}</span>
+                <Coins size={14} strokeWidth={2.25} />
+                <span className="detail-label">Points Used</span>
+                <span className="detail-value">{result.pointsUsed}</span>
               </div>
             </div>
 
-            {error && <p className="error-text">{error}</p>}
+            {error && (
+              <p className="error-text">
+                <AlertCircle size={14} strokeWidth={2.5} />
+                {error}
+              </p>
+            )}
 
             <div className="ticket-actions">
               <button
@@ -166,8 +208,10 @@ export function TicketRedeemPanel() {
         )}
 
         {stage === "success" && result && (
-          <div className="success-card">
-            <div className="success-icon">✓</div>
+          <div className="success-stub">
+            <div className="success-icon">
+              <CheckCircle2 size={26} strokeWidth={2} />
+            </div>
             <h3>Reward Released</h3>
             <p>
               {result.rewardName} handed to {result.holderName}

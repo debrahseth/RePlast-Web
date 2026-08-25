@@ -27,7 +27,8 @@ export default function App() {
   if (isInitializing) {
     return (
       <div className="page-center">
-        <p>Loading…</p>
+        <div className="spinner" />
+        <p className="muted-text">Loading…</p>
       </div>
     );
   }

@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { Recycle, Hash, KeyRound, AlertCircle } from "lucide-react";
 import { signInWithCenterCode } from "../lib/auth";
+import "../css/LoginScreen.css";
 
 export function LoginScreen() {
   const [centerCode, setCenterCode] = useState("");
@@ -31,38 +33,66 @@ export function LoginScreen() {
 
   return (
     <div className="login-page">
+      <div className="login-eyebrow">
+        <Recycle size={14} strokeWidth={2.5} />
+        RePlast Network
+      </div>
+
       <div className="login-card">
-        <div className="login-icon">🌿</div>
-        <h1>RePlast Collection Center</h1>
-        <p className="login-subtitle">Sign in with your center's login</p>
+        <div className="login-stamp">
+          <Recycle size={26} strokeWidth={2} />
+        </div>
+        <h1>Collection Center Login</h1>
+        <p className="login-subtitle">Sign in with your center's credentials</p>
 
         <form onSubmit={handleSubmit}>
-          <label className="field-label">Center Code</label>
-          <input
-            className="field-input"
-            value={centerCode}
-            onChange={(e) => setCenterCode(e.target.value.toUpperCase())}
-            placeholder="RP-CTR-XXXXXX"
-            autoCapitalize="characters"
-            autoComplete="off"
-          />
+          <label className="field-label" htmlFor="center-code">
+            Center Code
+          </label>
+          <div className="field-with-icon">
+            <Hash size={16} strokeWidth={2.25} />
+            <input
+              id="center-code"
+              className="field-input"
+              value={centerCode}
+              onChange={(e) => setCenterCode(e.target.value.toUpperCase())}
+              placeholder="RP-CTR-XXXXXX"
+              autoCapitalize="characters"
+              autoComplete="off"
+            />
+          </div>
 
-          <label className="field-label">Passcode</label>
-          <input
-            className="field-input"
-            type="password"
-            value={passcode}
-            onChange={(e) => setPasscode(e.target.value)}
-            placeholder="Enter your passcode"
-            autoComplete="off"
-          />
+          <label className="field-label" htmlFor="passcode">
+            Passcode
+          </label>
+          <div className="field-with-icon">
+            <KeyRound size={16} strokeWidth={2.25} />
+            <input
+              id="passcode"
+              className="field-input"
+              type="password"
+              value={passcode}
+              onChange={(e) => setPasscode(e.target.value)}
+              placeholder="Enter your passcode"
+              autoComplete="off"
+            />
+          </div>
 
-          {error && <p className="error-text">{error}</p>}
+          {error && (
+            <p className="error-text">
+              <AlertCircle size={14} strokeWidth={2.5} />
+              {error}
+            </p>
+          )}
 
           <button type="submit" className="btn-primary" disabled={isSubmitting}>
             {isSubmitting ? "Signing in…" : "Sign In"}
           </button>
         </form>
+
+        <p className="login-footnote">
+          Lost your credentials? Contact the RePlast Administrator.
+        </p>
       </div>
     </div>
   );

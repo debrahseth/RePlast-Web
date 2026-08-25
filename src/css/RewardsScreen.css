@@ -1,0 +1,125 @@
+.reward-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.reward-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 64px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+.reward-empty svg {
+  color: var(--faint);
+}
+
+.reward-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+.reward-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.reward-image-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--forest-100);
+}
+.reward-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.reward-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forest-600);
+  background: var(--forest-100);
+}
+
+.reward-status-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 5px 11px 5px 9px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+.reward-status-available {
+  background: rgba(230, 240, 232, 0.95);
+  color: var(--forest-700);
+}
+.reward-status-out_of_stock {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--muted);
+}
+.reward-status-coming_soon {
+  background: rgba(251, 241, 217, 0.95);
+  color: var(--amber-700);
+}
+
+.reward-body {
+  padding: 14px 16px 16px;
+}
+.reward-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+.reward-description {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 0 12px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.reward-points {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--forest-700);
+  margin: 0;
+}
+.reward-points svg {
+  color: var(--amber-600);
+}
+
+@media (max-width: 480px) {
+  .reward-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .reward-grid {
+    grid-template-columns: 1fr;
+  }
+}

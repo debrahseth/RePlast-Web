@@ -1,6 +1,15 @@
 import { useEffect, useState } from "react";
+import {
+  Gift,
+  CheckCircle2,
+  PackageX,
+  Clock3,
+  Coins,
+  Loader2,
+} from "lucide-react";
 import { supabase } from "../lib/supabase";
 import type { Reward } from "../types";
+import "../css/RewardsScreen.css";
 
 interface RewardRow {
   reward_id: string;
@@ -15,6 +24,12 @@ const STATUS_LABEL: Record<Reward["status"], string> = {
   AVAILABLE: "Available",
   OUT_OF_STOCK: "Out of Stock",
   COMING_SOON: "Coming Soon",
+};
+
+const STATUS_ICON: Record<Reward["status"], React.ReactNode> = {
+  AVAILABLE: <CheckCircle2 size={12} strokeWidth={2.5} />,
+  OUT_OF_STOCK: <PackageX size={12} strokeWidth={2.5} />,
+  COMING_SOON: <Clock3 size={12} strokeWidth={2.5} />,
 };
 
 export function RewardsScreen() {
@@ -64,10 +79,6 @@ export function RewardsScreen() {
     };
   }, []);
 
-  if (isLoading) {
-    return <p className="muted-text">Loading rewards…</p>;
-  }
-
   return (
     <div>
       <div className="section-heading">
@@ -77,8 +88,16 @@ export function RewardsScreen() {
         </p>
       </div>
 
-      {rewards.length === 0 ? (
-        <p className="muted-text">No rewards found.</p>
+      {isLoading ? (
+        <div className="reward-empty">
+          <Loader2 size={28} strokeWidth={2} className="spin" />
+          <p className="muted-text">Loading rewards…</p>
+        </div>
+      ) : rewards.length === 0 ? (
+        <div className="reward-empty">
+          <Gift size={28} strokeWidth={1.75} />
+          <p className="muted-text">No rewards found.</p>
+        </div>
       ) : (
         <div className="reward-grid">
           {rewards.map((reward) => (
@@ -91,11 +110,14 @@ export function RewardsScreen() {
                     className="reward-image"
                   />
                 ) : (
-                  <div className="reward-image-placeholder">🎁</div>
+                  <div className="reward-image-placeholder">
+                    <Gift size={30} strokeWidth={1.75} />
+                  </div>
                 )}
                 <span
                   className={`reward-status-badge reward-status-${reward.status.toLowerCase()}`}
                 >
+                  {STATUS_ICON[reward.status]}
                   {STATUS_LABEL[reward.status]}
                 </span>
               </div>
@@ -103,6 +125,7 @@ export function RewardsScreen() {
                 <p className="reward-name">{reward.name}</p>
                 <p className="reward-description">{reward.description}</p>
                 <p className="reward-points">
+                  <Coins size={13} strokeWidth={2.25} />
                   {reward.pointsRequired.toLocaleString()} points
                 </p>
               </div>
